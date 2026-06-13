@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_VP_SPEED</name>
+    <author>Volodymyr Pershyn</author>
+    <creationDate>June 2026</creationDate>
+    <copyright>Copyright (C) 2024 - 2026 VPJoomla. All rights reserved.</copyright>
+    <license>GNU GPL v2 or later; see LICENSE.txt</license>
+    <authorEmail>support@vpjoomla.com</authorEmail>
+    <authorUrl>https://vpjoomla.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_VP_SPEED_XML_DESCRIPTION</description>
+
+    <namespace path="src">VPJoomla\Plugin\System\VPSpeed</namespace>
+
+    <files>
+        <folder plugin="vp_speed">services</folder>
+        <folder>src</folder>
+        <folder>vendor</folder>
+        <folder>language</folder>
+    </files>
+
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_system_vp_speed.ini</language>
+        <language tag="en-GB">en-GB/plg_system_vp_speed.sys.ini</language>
+        <language tag="ru-RU">ru-RU/plg_system_vp_speed.ini</language>
+        <language tag="ru-RU">ru-RU/plg_system_vp_speed.sys.ini</language>
+    </languages>
+
+    <updateservers>
+        <server type="extension" priority="1" name="VP Speed">https://vpjoomla.com/updates/vp-speed/update.xml</server>
+    </updateservers>
+
+    <config>
+        <fields name="params">
+
+            <!-- ============ Bootstrap Optimizer ============ -->
+            <fieldset name="basic" label="PLG_SYSTEM_VP_SPEED_TAB_BOOTSTRAP">
+
+                <field
+                    name="bs_enabled"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_SYSTEM_VP_SPEED_BS_ENABLED"
+                    description="PLG_SYSTEM_VP_SPEED_BS_ENABLED_DESC"
+                    default="1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="bs_replace_template_css"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_SYSTEM_VP_SPEED_BS_REPLACE_TEMPLATE_CSS"
+                    description="PLG_SYSTEM_VP_SPEED_BS_REPLACE_TEMPLATE_CSS_DESC"
+                    default="0"
+                    showon="bs_enabled:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="bs_layout"
+                    type="list"
+                    label="PLG_SYSTEM_VP_SPEED_BS_LAYOUT"
+                    description="PLG_SYSTEM_VP_SPEED_BS_LAYOUT_DESC"
+                    multiple="true"
+                    layout="joomla.form.field.list-fancy-select"
+                    default='["root","reboot","containers","grid","helpers"]'
+                    showon="bs_enabled:1">
+                    <option value="root">PLG_SYSTEM_VP_SPEED_BS_MOD_ROOT</option>
+                    <option value="reboot">PLG_SYSTEM_VP_SPEED_BS_MOD_REBOOT</option>
+                    <option value="type">PLG_SYSTEM_VP_SPEED_BS_MOD_TYPE</option>
+                    <option value="images">PLG_SYSTEM_VP_SPEED_BS_MOD_IMAGES</option>
+                    <option value="containers">PLG_SYSTEM_VP_SPEED_BS_MOD_CONTAINERS</option>
+                    <option value="grid">PLG_SYSTEM_VP_SPEED_BS_MOD_GRID</option>
+                    <option value="helpers">PLG_SYSTEM_VP_SPEED_BS_MOD_HELPERS</option>
+                    <option value="utilities-api">PLG_SYSTEM_VP_SPEED_BS_MOD_UTILITIES</option>
+                </field>
+
+                <field
+                    name="bs_content"
+                    type="list"
+                    label="PLG_SYSTEM_VP_SPEED_BS_CONTENT"
+                    description="PLG_SYSTEM_VP_SPEED_BS_CONTENT_DESC"
+                    multiple="true"
+                    layout="joomla.form.field.list-fancy-select"
+                    showon="bs_enabled:1">
+                    <option value="tables">PLG_SYSTEM_VP_SPEED_BS_MOD_TABLES</option>
+                    <option value="forms">PLG_SYSTEM_VP_SPEED_BS_MOD_FORMS</option>
+                    <option value="buttons">PLG_SYSTEM_VP_SPEED_BS_MOD_BUTTONS</option>
+                    <option value="transitions">PLG_SYSTEM_VP_SPEED_BS_MOD_TRANSITIONS</option>
+                </field>
+
+                <field
+                    name="bs_components"
+                    type="list"
+                    label="PLG_SYSTEM_VP_SPEED_BS_COMPONENTS"
+                    description="PLG_SYSTEM_VP_SPEED_BS_COMPONENTS_DESC"
+                    multiple="true"
+                    layout="joomla.form.field.list-fancy-select"
+                    showon="bs_enabled:1">
+                    <option value="dropdown">PLG_SYSTEM_VP_SPEED_BS_MOD_DROPDOWN</option>
+                    <option value="button-group">PLG_SYSTEM_VP_SPEED_BS_MOD_BUTTON_GROUP</option>
+                    <option value="nav">PLG_SYSTEM_VP_SPEED_BS_MOD_NAV</option>
+                    <option value="navbar">PLG_SYSTEM_VP_SPEED_BS_MOD_NAVBAR</option>
+                    <option value="card">PLG_SYSTEM_VP_SPEED_BS_MOD_CARD</option>
+                    <option value="accordion">PLG_SYSTEM_VP_SPEED_BS_MOD_ACCORDION</option>
+                    <option value="breadcrumb">PLG_SYSTEM_VP_SPEED_BS_MOD_BREADCRUMB</option>
+                    <option value="pagination">PLG_SYSTEM_VP_SPEED_BS_MOD_PAGINATION</option>
+                    <option value="badge">PLG_SYSTEM_VP_SPEED_BS_MOD_BADGE</option>
+                    <option value="alert">PLG_SYSTEM_VP_SPEED_BS_MOD_ALERT</option>
+                    <option value="progress">PLG_SYSTEM_VP_SPEED_BS_MOD_PROGRESS</option>
+                    <option value="list-group">PLG_SYSTEM_VP_SPEED_BS_MOD_LIST_GROUP</option>
+                    <option value="close">PLG_SYSTEM_VP_SPEED_BS_MOD_CLOSE</option>
+                    <option value="toasts">PLG_SYSTEM_VP_SPEED_BS_MOD_TOASTS</option>
+                    <option value="modal">PLG_SYSTEM_VP_SPEED_BS_MOD_MODAL</option>
+                    <option value="tooltip">PLG_SYSTEM_VP_SPEED_BS_MOD_TOOLTIP</option>
+                    <option value="popover">PLG_SYSTEM_VP_SPEED_BS_MOD_POPOVER</option>
+                    <option value="carousel">PLG_SYSTEM_VP_SPEED_BS_MOD_CAROUSEL</option>
+                    <option value="spinners">PLG_SYSTEM_VP_SPEED_BS_MOD_SPINNERS</option>
+                    <option value="offcanvas">PLG_SYSTEM_VP_SPEED_BS_MOD_OFFCANVAS</option>
+                    <option value="placeholders">PLG_SYSTEM_VP_SPEED_BS_MOD_PLACEHOLDERS</option>
+                </field>
+
+                <field
+                    name="bs_minify"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_SYSTEM_VP_SPEED_BS_MINIFY"
+                    default="1"
+                    showon="bs_enabled:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+            </fieldset>
+
+            <!-- ============ JavaScript ============ -->
+            <fieldset name="javascript" label="PLG_SYSTEM_VP_SPEED_TAB_JS">
+
+                <field
+                    name="js_defer"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_SYSTEM_VP_SPEED_JS_DEFER"
+                    description="PLG_SYSTEM_VP_SPEED_JS_DEFER_DESC"
+                    default="0">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="js_defer_exclude"
+                    type="textarea"
+                    label="PLG_SYSTEM_VP_SPEED_JS_DEFER_EXCLUDE"
+                    description="PLG_SYSTEM_VP_SPEED_JS_DEFER_EXCLUDE_DESC"
+                    rows="5"
+                    showon="js_defer:1"
+                />
+
+                <field
+                    name="auto_preconnect"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_SYSTEM_VP_SPEED_AUTO_PRECONNECT"
+                    description="PLG_SYSTEM_VP_SPEED_AUTO_PRECONNECT_DESC"
+                    default="0">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+            </fieldset>
+
+
+        </fields>
+    </config>
+</extension>
